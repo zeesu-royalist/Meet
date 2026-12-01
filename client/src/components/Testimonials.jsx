@@ -20,7 +20,6 @@ const Testimonials = () => {
         >
           <div className="zm-testimonials-header-left">
             <div className="zm-eyebrow-pill">
-              <span className="zm-eyebrow-dot"></span>
               Wall of Love
             </div>
             <h2 className="zm-testimonials-heading">

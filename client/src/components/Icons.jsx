@@ -1,4 +1,5 @@
 import React from "react";
+import brandLogo from "../assets/logo.png";
 
 export const MicIcon = ({ size = 20, className = "" }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
@@ -111,12 +112,18 @@ export const ArrowUpRightIcon = ({ size = 18, className = "" }) => (
 );
 
 export const ZeesuMeetLogo = ({ size = 26, className = "" }) => (
-  <svg width={size} height={size} viewBox="0 0 32 32" fill="none" className={className}>
-    <rect width="32" height="32" rx="8" fill="#111827" />
-    <path d="M10 8H18C20.2091 8 22 9.79086 22 12C22 13.5699 21.0954 14.9287 19.7826 15.575C21.4391 16.208 22.6 17.8182 22.6 19.7C22.6 22.0748 20.6748 24 18.3 24H10V8Z" fill="#6A55EA" />
-    <circle cx="16" cy="12" r="2" fill="#FFFFFF" />
-    <circle cx="16" cy="19" r="2" fill="#FFFFFF" />
-  </svg>
+  <img
+    src={brandLogo}
+    alt="ZeesuMeet Logo"
+    height={size}
+    className={className}
+    style={{
+      height: `${size}px`,
+      width: "auto",
+      display: "block",
+      objectFit: "contain",
+    }}
+  />
 );
 
 export const LayoutGridIcon = ({ size = 18, className = "" }) => (

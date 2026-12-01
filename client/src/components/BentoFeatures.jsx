@@ -31,7 +31,6 @@ const BentoFeatures = () => {
         >
           <div className="zm-bento-header-left">
             <div className="zm-eyebrow-pill">
-              <span className="zm-eyebrow-dot"></span>
               Powerful Features
             </div>
             <h2 className="zm-bento-main-heading">
@@ -76,7 +75,6 @@ const BentoFeatures = () => {
                 <div className="zm-phone-content">
                   <div className="zm-phone-header">
                     <span className="zm-phone-app-name">ZeesuMeet Room</span>
-                    <span className="zm-phone-status-dot"></span>
                   </div>
 
                   <div className="zm-phone-stat-title">Pairing Session</div>

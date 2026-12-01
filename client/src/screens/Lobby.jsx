@@ -1,6 +1,5 @@
-import React, { useState, useCallback, useEffect } from "react";
+import React, { useState, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
-import { useSocket } from "../context/SocketProvider";
 import {
   ZeesuMeetLogo,
   ArrowRightIcon,
@@ -39,7 +38,6 @@ const LobbyScreen = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [modalMode, setModalMode] = useState("create"); // 'create' | 'join' | 'developer'
 
-  const socket = useSocket();
   const navigate = useNavigate();
 
   const handleGenerateRoomCode = () => {
@@ -63,37 +61,18 @@ const LobbyScreen = () => {
   const handleSubmitForm = useCallback(
     (e) => {
       e.preventDefault();
-      if (!email.trim() || !room.trim()) {
+      const trimmedEmail = email.trim();
+      const trimmedRoom = room.trim();
+      if (!trimmedEmail || !trimmedRoom) {
         setErrorMsg("Please enter your name/email and a room code.");
         return;
       }
       setErrorMsg("");
-      localStorage.setItem("zeesu_user_email", email.trim());
-
-      if (socket) {
-        socket.emit("room:join", { email: email.trim(), room: room.trim() });
-      } else {
-        navigate(`/room/${room.trim()}`, { state: { email: email.trim() } });
-      }
+      localStorage.setItem("zeesu_user_email", trimmedEmail);
+      navigate(`/room/${trimmedRoom}`, { state: { email: trimmedEmail } });
     },
-    [email, room, socket, navigate]
+    [email, room, navigate]
   );
-
-  const handleJoinRoom = useCallback(
-    (data) => {
-      const { room: joinedRoom } = data;
-      navigate(`/room/${joinedRoom}`, { state: { email } });
-    },
-    [navigate, email]
-  );
-
-  useEffect(() => {
-    if (!socket) return;
-    socket.on("room:join", handleJoinRoom);
-    return () => {
-      socket.off("room:join", handleJoinRoom);
-    };
-  }, [socket, handleJoinRoom]);
 
   return (
     <div className="ZeesuMeet-landing">
@@ -101,7 +80,7 @@ const LobbyScreen = () => {
       <div className="bc-navbar-container">
         <header className="bc-navbar">
           <div className="bc-nav-brand" onClick={() => navigate("/")}>
-            <ZeesuMeetLogo size={28} />
+            <ZeesuMeetLogo size={20} />
             <span>
               Zeesu<span style={{ color: "var(--primary-purple-hover)" }}>Meet</span>
             </span>
@@ -193,7 +172,7 @@ const LobbyScreen = () => {
             {/* App Top Header Bar */}
             <div className="bc-app-header">
               <div className="bc-app-brand">
-                <ZeesuMeetLogo size={22} />
+                <ZeesuMeetLogo size={16} />
                 <span>ZeesuMeet</span>
               </div>
 
@@ -359,7 +338,7 @@ const LobbyScreen = () => {
         <div className="bc-footer-grid">
           <div className="bc-footer-brand-col">
             <div className="bc-nav-brand" onClick={() => navigate("/")}>
-              <ZeesuMeetLogo size={28} />
+              <ZeesuMeetLogo size={20} />
               <span>Zeesu<span style={{ color: "var(--primary-purple-hover)" }}>Meet</span></span>
             </div>
             <p>

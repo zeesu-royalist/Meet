@@ -33,7 +33,6 @@ const HowItWorks = () => {
           variants={fadeInUp}
         >
           <div className="zm-eyebrow-pill">
-            <span className="zm-eyebrow-dot"></span>
             Unified Hub
           </div>
           <h2 className="zm-center-heading">Better Tools, Smarter Insights</h2>

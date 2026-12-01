@@ -25,7 +25,6 @@ const Pricing = ({ handleOpenModal }) => {
           variants={fadeInUp}
         >
           <div className="zm-eyebrow-pill">
-            <span className="zm-eyebrow-dot"></span>
             Flexible Plans
           </div>
           <h2 className="zm-center-heading">Simple, Transparent Pricing</h2>

@@ -1,17 +1,50 @@
 const http = require("http");
 const { Server } = require("socket.io");
 
+const allowedOrigins = new Set([
+  "https://zeesu-meet.vercel.app",
+  "http://localhost:3000",
+  "http://127.0.0.1:3000",
+]);
+
+if (process.env.CLIENT_URL && process.env.CLIENT_URL !== "*") {
+  process.env.CLIENT_URL.split(",")
+    .map((u) => u.trim().replace(/\/+$/, ""))
+    .filter(Boolean)
+    .forEach((u) => allowedOrigins.add(u));
+}
+
+const isOriginAllowed = (origin) => {
+  if (!origin) return true;
+  const normalized = origin.replace(/\/+$/, "");
+  return (
+    process.env.CLIENT_URL === "*" ||
+    !process.env.CLIENT_URL ||
+    allowedOrigins.has(normalized) ||
+    /^https:\/\/[a-z0-9-]+-zeesu\.vercel\.app$/i.test(normalized)
+  );
+};
+
 const server = http.createServer((req, res) => {
+  const reqOrigin = req.headers.origin;
+  const allowOrigin = reqOrigin && isOriginAllowed(reqOrigin) ? reqOrigin : "https://zeesu-meet.vercel.app";
   res.writeHead(200, {
     "Content-Type": "application/json",
-    "Access-Control-Allow-Origin": "*",
+    "Access-Control-Allow-Origin": allowOrigin,
+    "Access-Control-Allow-Credentials": "true",
   });
   res.end(JSON.stringify({ status: "ok", service: "Zeesu-Meet Server", time: new Date() }));
 });
 
 const io = new Server(server, {
   cors: {
-    origin: process.env.CLIENT_URL || "*",
+    origin: (origin, callback) => {
+      if (isOriginAllowed(origin)) {
+        callback(null, true);
+      } else {
+        callback(new Error(`Origin ${origin} not allowed by CORS`));
+      }
+    },
     methods: ["GET", "POST"],
     credentials: true,
   },
